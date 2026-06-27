@@ -1,0 +1,21 @@
+FROM ubuntu:22.04
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    netcat \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY http_server.py /app/
+# Procura o index.html dentro da pasta files/ local e copia para o container
+COPY files/index.html /app/files/index.html
+
+# Procura o arquivo.txt na raiz local e copia para a pasta de ficheiros do container
+COPY arquivo.txt /app/files/arquivo.txt
+
+RUN mkdir -p /app/logs
+
+EXPOSE 8000 8001/udp
+
+CMD ["python3", "http_server.py"]

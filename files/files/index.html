@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor Web - Redes de Computadores II</title>
+</head>
+<body>
+    <div>
+        <h1>Servidor Web Ativo</h1>
+        
+        <h2>Informações do Sistema</h2>
+        <div>
+            <p><strong>Disciplina:</strong> Redes de Computadores II</p>
+            <p><strong>Instituição:</strong> UFPI - CSHNB</p>
+            <p><strong>Aluno:</strong> Antonio Lucas Figueredo Silva</p>
+            <p><strong>Matrícula:</strong> 20239042538</p>
+        </div>
+        
+        <h2>Status de Serviço</h2>
+        <div>
+            <p><span class="status">HTTP/1.1 sobre TCP</span> - Ativo na porta 8000</p>
+            <p><span class="status">HTTP/1.1 sobre R-UDP</span> - Ativo na porta 8001</p>
+            <p><span class="status">Resolução DNS</span> - Via servidor DNS (porta 53)</p>
+        </div>
+        
+        <h2>Protocolos Implementados</h2>
+        <div>
+            <ul>
+                <li><strong>R-UDP (Stop-and-Wait):</strong> Controle de fluxo e erros via handshake</li>
+                <li><strong>HTTP/1.1 Simplificado:</strong> GET requests e respostas 200/404</li>
+                <li><strong>DNS Mini:</strong> Resolução local de domínios (UDP)</li>
+            </ul>
+        </div>
+        
+        <h2>Testando o Sistema</h2>
+        <div>
+            <p><code>python3 http_client.py --mode tcp --domain servidor-web.local</code></p>
+            <p><code>python3 http_client.py --mode rudp --domain servidor-web.local</code></p>
+        </div>
+        
+        <p>
+            Página gerada dinamicamente pelo servidor web
+        </p>
+    </div>
+</body>
+</html>

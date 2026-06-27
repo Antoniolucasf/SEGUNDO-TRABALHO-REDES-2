@@ -1,0 +1,7 @@
+Cenário,Protocolo,N,Mín (ms),Méd (ms),Máx (ms),DP (ms)
+Cenário A 0% perda / 10ms,TCP,10,39.53,44.79,82.01,13.11
+Cenário A 0% perda / 10ms,R-UDP,10,50.15,51.30,52.81,1.04
+Cenário B 5% perda / 50ms,TCP,9,158.33,160.97,164.44,1.98
+Cenário B 5% perda / 50ms,R-UDP,10,209.88,611.56,2213.68,844.02
+Cenário C 10% perda / 100ms,TCP,8,309.30,388.70,632.11,145.62
+Cenário C 10% perda / 100ms,R-UDP,4,410.60,1413.89,2417.24,1157.53

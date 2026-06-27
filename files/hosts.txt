@@ -1,0 +1,4 @@
+# Tabela DNS Local - Comentário
+server servidor-web.local
+server api.local
+server cdn.local

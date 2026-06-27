@@ -1,0 +1,79 @@
+# version: '3.8'
+
+services:
+  # ── Servidor DNS ───────────────────────────────────────────────────────────
+  dns:
+    build:
+      context: .
+      dockerfile: Dockerfile.dns
+    container_name: dns-server
+    hostname: dns
+    ports:
+      - "53:53/udp"
+    volumes:
+      - ./hosts.txt:/app/hosts.txt:ro
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - rede-trabalho
+    command: ["python3", "-u", "dns_server.py"]
+
+  # ── Servidor HTTP (TCP + R-UDP) ────────────────────────────────────────────
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: http-server
+    hostname: server
+    depends_on:
+      - dns
+    ports:
+      - "8000:8000"    # HTTP/TCP
+      - "8001:8001/udp"  # HTTP/R-UDP
+    volumes:
+      - ./files:/app/files:ro
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - rede-trabalho
+    command: ["python3", "-u", "http_server.py"]
+    healthcheck:
+      test: ["CMD", "netstat", "-tuln", "|", "grep", "8000"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  # ── Cliente HTTP (com testes) ──────────────────────────────────────────────
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: http-client
+    hostname: client
+    depends_on:
+      - dns
+      - server
+    volumes:
+      - ./logs:/app/logs
+      - ./captures:/app/captures
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DNS_HOST=dns
+      - DNS_PORT=53
+      - SERVER_HOST=server
+      - HTTP_TCP_PORT=8000
+      - HTTP_RUDP_PORT=8001
+      - N_RUNS=10
+    networks:
+      - rede-trabalho
+    command: ["sleep", "infinity"]
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.ip_forward=1
+
+networks:
+  rede-trabalho:
+    driver: bridge
